@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>isitme - Network Health Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>isitme<span class="dot">.</span></h1>
+      <p class="tagline">Network &amp; HTTP health checks</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- API Key Section -->
+    <section class="card api-key-section">
+      <h2>API Key</h2>
+      <div class="api-key-row">
+        <div class="input-group api-key-input-group">
+          <label for="apiKeyInput">Your API Key</label>
+          <input type="text" id="apiKeyInput" placeholder="Paste your API key here" maxlength="8" autocomplete="off">
+        </div>
+        <span class="or-divider">or</span>
+        <button id="registerBtn" class="btn btn-secondary">Register New Key</button>
+      </div>
+      <div id="keyNotice" class="notice hidden"></div>
+    </section>
+
+    <!-- Check Section -->
+    <section class="card check-section">
+      <h2>Run a Check</h2>
+      <form id="checkForm">
+        <div class="input-group">
+          <label for="targetInput">Target (domain or IP)</label>
+          <input type="text" id="targetInput" placeholder="e.g. google.com" required autocomplete="off">
+        </div>
+        <button type="submit" id="checkBtn" class="btn btn-primary">
+          <span class="btn-text">Check</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="card results-section hidden">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="result-card" id="pingResult">
+          <div class="result-icon" id="pingIcon"></div>
+          <div class="result-label">ICMP Ping</div>
+          <div class="result-value" id="pingValue">--</div>
+        </div>
+        <div class="result-card" id="latencyResult">
+          <div class="result-icon latency-icon">ms</div>
+          <div class="result-label">Latency</div>
+          <div class="result-value" id="latencyValue">--</div>
+        </div>
+        <div class="result-card" id="httpResult">
+          <div class="result-icon" id="httpIcon"></div>
+          <div class="result-label">HTTP Check</div>
+          <div class="result-value" id="httpValue">--</div>
+        </div>
+        <div class="result-card" id="httpStatusResult">
+          <div class="result-icon status-icon">#</div>
+          <div class="result-label">HTTP Status</div>
+          <div class="result-value" id="httpStatusValue">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="card history-section">
+      <div class="history-header">
+        <h2>History</h2>
+        <button id="clearHistoryBtn" class="btn btn-small btn-ghost">Clear</button>
+      </div>
+      <div id="historyEmpty" class="empty-state">
+        <p>No checks yet. Run your first check above.</p>
+      </div>
+      <div id="historyList" class="history-list hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>isitme &mdash; lightweight health-check service</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
